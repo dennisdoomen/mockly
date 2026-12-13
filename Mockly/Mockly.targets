@@ -31,7 +31,7 @@
     <Copy SourceFiles="$(MSBuildThisFileDirectory)..\skills\mockly\SKILL.md"
           DestinationFiles="$(_MocklySkillRepoRoot).agents\skills\mockly\SKILL.md"
           SkipUnchangedFiles="true"
-          Condition="'$(_MocklySkillRepoRoot)' != '' and Exists('$(MSBuildThisFileDirectory)..\skills\mockly\SKILL.md')"
+          Condition="'$(_MocklySkillRepoRoot)' != '' and Exists('$(MSBuildThisFileDirectory)..\skills\mockly\SKILL.md') and !Exists('$(_MocklySkillRepoRoot).agents\skills\mockly\SKILL.md')"
           ContinueOnError="true" />
 
     <Copy SourceFiles="$(MSBuildThisFileDirectory)..\skills\mockly\.gitignore"
